@@ -1,0 +1,26 @@
+{
+  "name": "happy-jump",
+  "version": "1.0.0",
+  "description": "HAPPY JUMP, édition Nouvel An 2027. Un jeu de Doogla, Digital Médiation.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:jeu": "node tests/parcours.mjs && node tests/sequences.mjs && node tests/niveaux.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jersey-15": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "gsap": "^3.15.0",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

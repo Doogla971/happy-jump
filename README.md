@@ -1,0 +1,29 @@
+# HAPPY JUMP, édition Nouvel An 2027
+
+Petit jeu de plateforme rétro en français, par Doogla (Digital Médiation). Piko et son robot Tic traversent sept univers, réunissent sept fragments et ouvrent la porte de 2027. Le jeu fonctionne dans le navigateur, sur ordinateur, tablette et téléphone, sans compte, sans publicité et sans collecte de données.
+
+Phaser 4, TypeScript et Vite.
+
+## Lancer
+Node 22 ou plus récent, puis :
+
+    npm install
+    npm run dev        # jeu en local, avec rechargement automatique
+    npm run build      # version à publier, dans dist/
+    npm test           # règles du jeu et tracé des sept niveaux
+    npm run test:jeu   # parties jouées dans Chrome (après npm run build)
+
+## Commandes
+Flèches, Q/D ou A/D pour avancer ; Espace, flèche haut, Z ou W pour sauter ; X ou F pour lancer une boule de neige ; Échap ou P pour la pause. Sur écran tactile : quatre boutons (gauche, droite, tir, saut).
+
+## Règles
+Trois étincelles par niveau ouvrent la sortie et donnent un fragment. Il n'y a pas de vies : un piège ramène un peu en arrière, un trou ramène au lampadaire. Après deux échecs au même endroit, Tic donne un indice ; après quatre, il propose de l'aide. La progression est gardée dans le navigateur.
+
+## Effacer la sauvegarde
+Bouton « Repartir de zéro » sur l'accueil, ou `localStorage.removeItem('happy-jump-2027')` dans la console du navigateur.
+
+## Publier
+Le fichier `.github/workflows/deploy.yml` teste, construit et publie `dist/` à chaque envoi sur `main`. À régler une fois dans GitHub : Settings, Pages, Source, « GitHub Actions ». Tant que le dépôt est privé, le fichier teste et construit seulement, sans rien publier.
+
+## Organisation
+`src/levels` niveaux, `src/game` moteur de jeu, `src/core` règles, `src/ui` et `src/style.css` interface, `src/audio` musique et sons, `src/assets` images, `motion` sources des deux vidéos, `tools/art` scripts qui fabriquent les images, `docs` décisions, tests et licences.

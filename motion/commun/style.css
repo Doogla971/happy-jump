@@ -1,0 +1,15 @@
+@font-face { font-family: "Press Start 2P"; src: url("fonts/PressStart2P.ttf"); }
+@font-face { font-family: "Jersey 15"; src: url("fonts/Jersey15.ttf"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0a0d1f; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+/* Tout est dessiné en 480 x 270, puis agrandi quatre fois sans lissage. */
+#scene { position: absolute; left: 0; top: 0; width: 480px; height: 270px; transform: scale(4); transform-origin: 0 0; }
+#scene *, #scene { image-rendering: pixelated; }
+#monde, #monde > *, .abs { position: absolute; }
+#monde { left: 0; top: 0; width: 480px; height: 270px; }
+.g { position: absolute; }
+.halo { position: absolute; border-radius: 50%; background: radial-gradient(circle, #ffe9a8cc 0, #ffd16655 40%, #ffd16600 70%); }
+.titre { position: absolute; left: 0; width: 480px; text-align: center; font-family: "Press Start 2P"; color: #ffd166; white-space: pre; }
+.titre span { display: inline-block; }
+.sous { position: absolute; left: 0; width: 480px; text-align: center; font-family: "Jersey 15"; color: #fff7dd; }

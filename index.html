@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HAPPY JUMP 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sept niveaux rétro pour passer de 2026 à 2027. Par Doogla, Digital Médiation.">
+<link rel="icon" type="image/png" href="/src/assets/icone.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="HAPPY JUMP, en route vers 2027">
+<meta property="og:description" content="Aide Piko à retrouver les sept fragments et à ouvrir la porte de 2027. Un petit jeu rétro signé Doogla, Digital Médiation.">
+<meta property="og:image" content="https://doogla971.github.io/happy-jump/apercu.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11152B">
+</head>
+<body>
+<div id="app" data-etat="accueil">
+  <header id="hud" aria-label="Informations de jeu">
+    <p class="niveau"><span class="long"></span><span class="court"></span></p>
+    <p id="etincelles" role="img" aria-label="0 étincelle sur 3"><i></i><i></i><i></i></p>
+    <p id="fragments" aria-label="0 fragment sur 7"><span data-icone="fragment"></span><b>0/7</b></p>
+    <div class="actions"><button class="petit" data-action="son" type="button"></button><button class="petit" data-action="pause" type="button" aria-label="Pause"><span data-icone="pause"></span></button></div>
+  </header>
+  <main id="zone"><div id="jeu"></div>
+    <div id="dialogue" role="status" aria-live="polite"><span class="sprite tic" id="tic-portrait"></span><p></p></div>
+  </main>
+  <div id="tactile" aria-hidden="true">
+    <div class="croix"><span class="touche" data-role="g" data-icone="gauche"></span><span class="touche" data-role="d" data-icone="droite"></span></div>
+    <div class="croix"><span class="touche tir" data-role="t" data-icone="tir"></span><span class="touche saut" data-role="s" data-icone="saut"></span></div>
+  </div>
+
+  <section class="ecran" id="accueil" aria-labelledby="titre">
+    <div class="logo"><h1 id="titre">HAPPY JUMP</h1><p>En route vers 2027</p></div>
+    <nav class="menu"><button data-action="jouer" class="principal" type="button">Jouer</button><button data-action="continuer" class="principal" type="button">Continuer</button><button data-action="carte" type="button">Carte des niveaux</button><button data-action="aide" type="button">Comment jouer</button><button data-action="son" class="texte" type="button"></button><button data-action="effets" class="texte" type="button"></button><button data-action="effacer" type="button">Repartir de zéro</button></nav>
+    <p class="signature">Un jeu de Doogla · Digital Médiation</p>
+  </section>
+
+  <section class="ecran opaque" id="aide" role="dialog" aria-modal="true" aria-labelledby="t-aide">
+    <h2 id="t-aide">Comment jouer</h2>
+    <ul class="regles">
+      <li><span class="sprite piko" style="--c:2"></span><div><h3>Avancer</h3><p class="clavier">Flèches gauche et droite, ou Q et D</p><p class="tactile">Boutons gauche et droite</p></div></li>
+      <li><span class="sprite piko" style="--c:5"></span><div><h3>Sauter</h3><p class="clavier">Espace ou flèche haut. Garde appuyé pour sauter plus haut</p><p class="tactile">Bouton rouge. Garde appuyé pour sauter plus haut</p></div></li>
+      <li><span class="sprite piko" style="--c:11"></span><div><h3>Tirer</h3><p class="clavier">X ou F. Deux boules de neige brisent un bonhomme grognon</p><p class="tactile">Bouton turquoise. Deux boules pour un bonhomme</p></div></li>
+      <li><span class="sprite etincelle"></span><div><h3>Collecter</h3><p>Trois étincelles, puis la porte dorée</p></div></li>
+      <li><span class="sprite tic"></span><div><h3>Pas de stress</h3><p>Aucune vie à perdre : tu repars tout près</p></div></li>
+    </ul>
+    <button data-action="fermer-aide" class="principal" type="button">J'ai compris</button>
+  </section>
+
+  <section class="ecran voile" id="pause" role="dialog" aria-modal="true" aria-labelledby="t-pause"><div class="panneau"><h2 id="t-pause">Pause</h2>
+    <button data-action="reprendre" class="principal" type="button">Reprendre</button><button data-action="recommencer" type="button">Recommencer le niveau</button><button data-action="carte" type="button">Retour à la carte</button><button data-action="son" class="texte" type="button"></button></div></section>
+
+  <section class="ecran voile" id="coup-de-pouce" role="dialog" aria-modal="true" aria-labelledby="t-aide2"><div class="panneau"><h2 id="t-aide2" class="doux">Un coup de pouce ?</h2><p id="aide-texte"></p>
+    <button data-action="aide-oui" class="principal" type="button">Oui, merci Tic</button><button data-action="aide-non" type="button">Non, je réessaie</button></div></section>
+
+  <section class="ecran voile" id="confirmer" role="dialog" aria-modal="true" aria-labelledby="t-conf"><div class="panneau"><h2 id="t-conf" class="doux">Repartir de zéro ?</h2><p>Tes fragments et tes étincelles seront effacés. Les réglages sont conservés.</p>
+    <button data-action="conf-non" class="principal" type="button">Garder ma partie</button><button data-action="conf-oui" type="button">Tout effacer</button></div></section>
+
+  <section class="ecran voile" id="fin" role="dialog" aria-modal="true" aria-labelledby="t-fin"><div class="panneau"><span class="sprite" id="fin-fragment"></span><h2 id="t-fin" class="doux"></h2><p id="fin-texte"></p>
+    <button data-action="suivant" class="principal" type="button">Niveau suivant</button><button data-action="recommencer" type="button">Rejouer le niveau</button><button data-action="carte" type="button">Voir la carte</button><button data-action="son" class="texte" type="button"></button></div></section>
+
+  <section class="ecran opaque" id="carte" aria-labelledby="t-carte">
+    <h2 id="t-carte">Carte des niveaux</h2><p id="carte-texte"></p>
+    <ol id="etapes"></ol>
+    <div class="rangee"><button data-action="accueil" type="button">Accueil</button><button data-action="finale" type="button">Revoir 2027</button><button data-action="son" class="texte" type="button"></button></div>
+  </section>
+
+  <section class="ecran opaque" id="histoire" aria-labelledby="t-histoire"><h2 id="t-histoire" class="doux">31 décembre 2026, presque minuit…</h2>
+    <p class="recit">La petite horloge magique s'est arrêtée. Les sept fragments de la dernière étincelle se sont dispersés.</p><p class="recit">Aide Piko à les retrouver pour ouvrir la porte de 2027 !</p>
+    <button data-action="commencer" class="principal" type="button">En route !</button><button data-action="son" class="texte" type="button"></button></section>
+
+  <section class="ecran" id="cinema" aria-label="Séquence animée"><video id="film" playsinline preload="none"></video><p class="tourner">Tourne ton téléphone pour voir en grand.</p><div class="rangee"><button data-action="son" class="texte" type="button"></button><button data-action="passer" class="principal" type="button">Passer</button></div></section>
+
+  <section class="ecran" id="victoire" aria-labelledby="t-victoire"><div class="banniere"><h2 id="t-victoire"><span>BONNE ANNÉE</span> <b>2027 !</b></h2>
+    <div class="voeux" tabindex="0" role="group" aria-label="Message de vœux">
+      <p>Malgré les obstacles et les épreuves de 2026, continuons à avancer, à croire en nos rêves et à construire notre avenir.</p>
+      <p>Que cette nouvelle année soit plus belle, riche en créativité, en innovation et en partage.</p>
+      <p>Que nos idées prennent vie, que nos projets se réalisent et que nos rêves deviennent réalité.</p>
+      <p class="elan">Osons, créons et avançons ensemble&nbsp;!</p></div>
+    <p class="signature">Roger FLOCAN <b>DIGITAL MÉDIATION</b> <a href="https://digitalmediation.fr" target="_blank" rel="noopener">https://digitalmediation.fr</a></p></div>
+    <div class="bas"><p id="partage" role="status"></p><div class="rangee"><button data-action="rejouer" class="principal" type="button">Rejouer</button><button data-action="partager" type="button">Partager le jeu</button><a class="bouton" href="https://digitalmediation.fr" target="_blank" rel="noopener">Découvrir Digital Médiation</a></div></div>
+    <button data-action="son" class="petit coin" type="button" aria-label="Son"></button></section>
+  <p id="titre-niveau" aria-hidden="true"><b></b><span></span></p>
+  <p id="erreur" class="ecran opaque" role="alert">Le jeu n'a pas pu se charger. Recharge la page, ou essaie avec un autre navigateur.</p>
+</div>
+<noscript>HAPPY JUMP a besoin de JavaScript pour fonctionner.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

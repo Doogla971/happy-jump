@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080">
+<title>HAPPY JUMP, introduction</title>
+<script src="assets/gsap.min.js"></script><script src="assets/outils.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  #horloge, #horloge-ombre { left: 155px; top: 41px; }
+  #horloge-ombre { filter: brightness(.42) saturate(.7); }
+  #an { left: 215px; top: 120px; }
+  #piko { left: 92px; top: 193px; width: 48px; height: 48px; background: url(assets/piko.png) -480px 0; }
+  #tic { left: 66px; top: 158px; width: 26px; height: 30px; background: url(assets/tic.png); }
+  #sol { left: -40px; top: 239px; }
+  #voile { left: 0; top: 0; width: 480px; height: 270px; background: #0d1233; }
+  #t1 { top: 66px; font-size: 40px; text-shadow: 0 4px 0 #8a3b1c; }
+  #t2 { top: 122px; font-size: 24px; text-shadow: 0 2px 0 #0d1233; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="intro" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+  <div id="scene" class="clip" data-start="0" data-duration="6" data-track-index="0">
+    <div id="monde" data-layout-allow-overflow>
+      <img id="ciel" src="assets/ciel-1.png" alt="" style="left:-260px;top:-190px">
+      <img id="loin" src="assets/loin-1.png" alt="" style="left:-300px;top:78px">
+      <img id="milieu" src="assets/milieu-1.png" alt="" style="left:-140px;top:14px">
+      <img src="assets/sapin.png" alt="" style="left:14px;top:166px"><img src="assets/lampadaire.png" alt="" style="left:352px;top:185px"><img src="assets/sapin.png" alt="" style="left:400px;top:166px">
+      <img id="horloge-ombre" src="assets/horloge.png" alt=""><img id="horloge" src="assets/horloge.png" alt=""><img id="an" src="assets/an-2026.png" alt="2026">
+      <img id="sol" src="assets/sol.png" alt="">
+      <div id="tic"></div><div id="piko"></div>
+      <div id="eclats"></div><div id="fragments"></div><div id="neige"></div>
+      <div id="voile"></div>
+    </div>
+    <div id="t1" class="titre">HAPPY JUMP</div>
+    <div id="t2" class="sous">En route vers 2027</div>
+  </div>
+  <audio id="son" src="assets/audio/intro.wav" data-start="0" data-duration="6" data-track-index="1" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const r = alea(2027), tl = gsap.timeline({ paused: true }), $ = (q) => document.querySelector(q);
+neige(tl, $("#neige"), 70, 6, r);
+tl.fromTo("#ciel", { x: 0 }, { x: -6, duration: 6, ease: "none" }, 0).fromTo("#loin", { x: 0 }, { x: -14, duration: 6, ease: "none" }, 0).fromTo("#milieu", { x: 0 }, { x: -26, duration: 6, ease: "none" }, 0);
+// Le balancier : quatre battements, puis l'arrêt.
+for (let i = 0; i < 4; i++) tl.fromTo("#an", { y: -2 }, { y: 0, duration: 0.18, ease: "power2.out", immediateRender: false }, 0.1 + i * 0.3);
+tl.to("#horloge", { x: 2, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }, 1.3).to("#horloge", { opacity: 0, duration: 0.5, ease: "power1.out" }, 1.5).to("#an", { opacity: 0.45, duration: 0.5 }, 1.5).to("#an", { opacity: 0, duration: 0.4 }, 2.8);
+// Les sept fragments quittent le cadran un à un.
+const FUITES = [[-190, -30], [-210, -110], [-120, -170], [20, -190], [140, -170], [230, -120], [240, -20]];
+PLACES.forEach(([x, y], i) => {
+  const f = new Image(); f.src = `assets/fragment-${i + 1}.png`; f.className = "g"; f.style.cssText = `left:${155 + x - 10}px;top:${41 + y - 10}px`; $("#fragments").appendChild(f);
+  const t = 1.55 + i * 0.13, [dx, dy] = FUITES[i];
+  tl.fromTo(f, { scale: 1 }, { scale: 1.5, duration: 0.18, ease: "back.out(2)" }, t).to(f, { x: dx * 1.25, duration: 1.05, ease: "power2.in" }, t + 0.16).to(f, { y: dy * 1.25, duration: 1.05, ease: "power1.in" }, t + 0.16);
+  gerbe(tl, $("#eclats"), 155 + x, 41 + y, t, 8, r);
+});
+// Tic sursaute, Piko se retourne puis bondit.
+tl.to("#tic", { y: -5, duration: 0.6, repeat: 8, yoyo: true, ease: "sine.inOut" }, 0);
+pose(tl, "#tic", 26, [[0, 0], [1.5, 1], [2.9, 0]]); pose(tl, "#piko", 48, [[0, 10], [2.75, 6], [3.45, 0], [3.9, 8], [4.2, 9], [4.5, 8], [4.8, 9], [5.1, 8], [5.4, 9], [5.7, 8]]);
+tl.to("#piko", { y: -34, duration: 0.34, ease: "power2.out" }, 2.75).to("#piko", { y: 0, duration: 0.34, ease: "power2.in" }, 3.09);
+tl.fromTo("#voile", { opacity: 0 }, { opacity: 0.42, duration: 0.6 }, 2.6);
+// Le titre tombe lettre par lettre.
+const t1 = $("#t1"); t1.innerHTML = [...t1.textContent].map((c) => `<span>${c === " " ? "&nbsp;" : c}</span>`).join("");
+tl.fromTo("#t1 span", { y: -150 }, { y: 0, duration: 0.42, stagger: 0.06, ease: "bounce.out" }, 2.85);
+tl.fromTo("#t2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 3.9);
+for (let i = 0; i < 5; i++) gerbe(tl, $("#eclats"), 90 + i * 75, 60 + (i % 2) * 50, 4.38, 10, r);
+window.__timelines["intro"] = tl;
+</script>
+</body>
+</html>

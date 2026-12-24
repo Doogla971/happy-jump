@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080">
+<title>HAPPY JUMP 2027, cinématique de vœux</title>
+<script src="assets/gsap.min.js"></script><script src="assets/outils.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .lieu, .lieu > *, #rideau, #nuit, #or { position: absolute; }
+  .lieu { left: 0; top: 0; width: 480px; height: 270px; overflow: hidden; }
+  #place, #village, #atelier, #ciel { opacity: 0; }
+  .piko { width: 48px; height: 48px; background: url(assets/piko.png); }
+  .tic { width: 26px; height: 30px; background: url(assets/tic.png); }
+  .luma { width: 35px; height: 32px; background: url(assets/luma.png); }
+  .sol { left: 0; top: 239px; }
+  #cam { left: 0; top: 0; width: 480px; height: 270px; transform-origin: 240px 200px; } #cam > * { position: absolute; }
+  #ombre { filter: brightness(.42) saturate(.7); } #ombre, #horloge { left: 155px; top: 41px; }
+  #cadran { left: 212px; top: 118px; width: 56px; height: 22px; overflow: hidden; } #cadran img { position: absolute; left: 3px; top: 2px; }
+  .compte { left: 226px; top: 114px; }
+  #porte { left: 180px; top: 150px; width: 120px; height: 120px; } #aura { left: 90px; top: -30px; width: 300px; height: 300px; }
+  #or { left: 0; top: 0; width: 480px; height: 270px; background: #ffe7a3; opacity: 0; }
+  #nuit { left: 0; top: 0; width: 480px; height: 270px; background: #0a0d1f; }
+  #rideau { left: 0; top: 0; width: 760px; height: 270px; background: #11152b; }
+  #t1, #t2 { font-family: "Jersey 15"; } #t1 { top: 14px; font-size: 56px; text-shadow: 0 4px 0 #8a3b1c; } #t2 { top: 62px; font-size: 72px; color: #fff7dd; text-shadow: 0 5px 0 #8a3b1c; }
+  .mot { position: absolute; left: 24px; top: 14px; width: 432px; padding: 11px 8px 13px; text-align: center; font: 24px/27px "Jersey 15"; color: #fff7dd; background: #11152bee; border: 2px solid #ffd166; box-shadow: 0 0 0 2px #0a0d1f; }
+  .mot p { display: block; } .mot b { font-weight: 400; color: #ffd166; } .mot i { font-style: normal; color: #5de2d0; }
+  #m4 { top: 10px; padding: 5px 4px 8px; font-size: 27px; line-height: 28px; white-space: nowrap; background: #5a1840f2; }
+  #fin { position: absolute; left: 74px; top: 62px; width: 332px; text-align: center; font-family: "Jersey 15"; background: #11152bee; border: 2px solid #ffd166; padding: 4px 8px 8px; box-shadow: 0 0 0 2px #0a0d1f; }
+  #fin p { display: block; } #f1 { font-size: 24px; line-height: 25px; color: #fff7dd; } #f2 { font-size: 38px; line-height: 36px; color: #ffd166; text-shadow: 0 3px 0 #8a3b1c; } #f3 { font-size: 22px; line-height: 24px; color: #5de2d0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="voeux" data-start="0" data-duration="50" data-width="1920" data-height="1080">
+  <div id="scene" class="clip" data-start="0" data-duration="50" data-track-index="0">
+    <div id="monde" data-layout-allow-overflow>
+      <!-- 1. La grande horloge -->
+      <div id="porte2027" class="lieu"><div id="cam">
+        <img src="assets/ciel-7.png" alt="" style="left:-260px;top:-190px"><img src="assets/loin-7.png" alt="" style="left:-120px;top:58px"><img src="assets/milieu-7.png" alt="" style="left:-172px;top:24px">
+        <div id="aura" class="halo"></div><img id="ombre" src="assets/horloge.png" alt=""><img id="horloge" src="assets/horloge.png" alt="">
+        <div id="cadran"><img id="an26" src="assets/an-2026.png" alt="2026"><img id="an27" src="assets/an-2027.png" alt="2027"></div>
+        <img id="c3" class="compte" src="assets/compte-3.png" alt="3"><img id="c2" class="compte" src="assets/compte-2.png" alt="2"><img id="c1" class="compte" src="assets/compte-1.png" alt="1">
+        <div id="porte" class="halo"></div><img class="sol" src="assets/sol-7.png" alt="">
+        <div id="tic1" class="tic" style="left:120px;top:160px"></div><div id="luma1" class="luma" style="left:338px;top:158px"></div><div id="piko1" class="piko" style="left:216px;top:193px"></div>
+        <div id="frag"></div><div id="ec1"></div>
+      </div></div>
+      <!-- 2 et 6. La place en fête -->
+      <div id="place" class="lieu">
+        <img src="assets/ciel-6.png" alt="" style="left:-260px;top:-190px"><div id="feux"></div><img id="loin6" src="assets/loin-6.png" alt="" style="left:-200px;top:38px"><img id="milieu6" src="assets/milieu-6.png" alt="" style="left:-120px;top:38px"><img class="sol" src="assets/sol-6.png" alt="">
+        <img class="danse" src="assets/ballons.png" alt="" style="left:58px;top:166px"><img class="danse" src="assets/fille.png" alt="" style="left:88px;top:194px"><img class="danse" src="assets/gars.png" alt="" style="left:140px;top:194px"><img class="danse" src="assets/fille.png" alt="" style="left:302px;top:194px"><img class="danse" src="assets/gars.png" alt="" style="left:350px;top:194px"><img class="danse" src="assets/ballons.png" alt="" style="left:388px;top:166px">
+        <div id="tic2" class="tic" style="left:186px;top:170px"></div><div id="luma2" class="luma" style="left:264px;top:172px"></div><div id="piko2" class="piko" style="left:216px;top:192px"></div><div id="confettis"></div>
+      </div>
+      <!-- 3. Le village : avancer malgré les obstacles -->
+      <div id="village" class="lieu">
+        <img src="assets/ciel-1.png" alt="" style="left:-260px;top:-190px"><img id="loin1" src="assets/loin-1.png" alt="" style="left:0;top:78px"><img id="milieu1" src="assets/milieu-1.png" alt="" style="left:0;top:14px">
+        <div id="avant1" style="left:0;top:0"><img class="sol abs" src="assets/sol-1.png" alt=""><img class="abs" src="assets/pics.png" alt="" style="left:430px;top:225px"><img class="abs" src="assets/pics.png" alt="" style="left:446px;top:225px"><img class="abs" src="assets/lampadaire.png" alt="" style="left:560px;top:184px"><img class="abs" src="assets/pics.png" alt="" style="left:744px;top:225px"><img class="abs" src="assets/pics.png" alt="" style="left:760px;top:225px"><img class="abs" src="assets/barriere.png" alt="" style="left:240px;top:200px"></div>
+        <div id="tic3" class="tic" style="left:118px;top:160px"></div><div id="piko3" class="piko" style="left:156px;top:192px"></div><div id="neige3"></div>
+      </div>
+      <!-- 4. L'atelier : créer, innover, partager -->
+      <div id="atelier" class="lieu">
+        <img src="assets/ciel-4.png" alt="" style="left:-260px;top:-190px"><img id="loin4" src="assets/loin-4.png" alt="" style="left:-100px;top:-222px"><img id="milieu4" src="assets/milieu-4.png" alt="" style="left:-100px;top:-206px">
+        <img class="sol" src="assets/sol-4.png" alt=""><img class="roue" src="assets/engrenage.png" alt="" style="left:352px;top:194px"><img class="roue" src="assets/engrenage.png" alt="" style="left:390px;top:172px"><img class="roue" src="assets/engrenage.png" alt="" style="left:64px;top:194px">
+        <div id="halo4" class="halo" style="left:216px;top:146px;width:60px;height:60px"></div><img id="et1" src="assets/etincelle.png" alt="" style="left:236px;top:166px">
+        <img id="ami4" src="assets/fille.png" alt="" style="left:286px;top:194px"><div id="tic4" class="tic" style="left:136px;top:168px"></div><div id="piko4" class="piko" style="left:176px;top:192px"></div><div id="ec4"></div>
+      </div>
+      <!-- 5. Le ciel : les rêves -->
+      <div id="ciel" class="lieu">
+        <img id="ciel5" src="assets/ciel-5.png" alt="" style="left:-260px;top:-190px"><div id="filantes"></div><img id="loin5" src="assets/loin-5.png" alt="" style="left:-120px;top:20px"><img id="milieu5" src="assets/milieu-5.png" alt="" style="left:-120px;top:-40px">
+        <div id="nuage5" style="left:0;top:0"><img class="abs" src="assets/rebond.png" alt="" style="left:176px;top:222px"><div id="piko5" class="piko abs" style="left:208px;top:182px"></div></div>
+        <div id="tic5" class="tic" style="left:158px;top:166px"></div><div id="hl5" class="halo" style="left:290px;top:142px;width:80px;height:80px"></div><div id="luma5" class="luma" style="left:312px;top:166px"></div><div id="ec5"></div>
+      </div>
+      <div id="or"></div>
+    </div>
+    <div id="t1" class="titre">BONNE ANNÉE</div><div id="t2" class="titre">2027 !</div>
+    <div id="m1" class="mot"><p>Malgré les obstacles et les épreuves de 2026,</p><p>continuons à <b>avancer</b>, à croire en nos <b>rêves</b></p><p>et à construire notre <b>avenir</b>.</p></div>
+    <div id="m2" class="mot"><p>Que cette nouvelle année soit plus belle,</p><p>riche en <i>créativité</i>, en <i>innovation</i></p><p>et en <i>partage</i>.</p></div>
+    <div id="m3" class="mot"><p>Que nos <b>idées</b> prennent vie,</p><p>que nos <b>projets</b> se réalisent</p><p>et que nos <b>rêves</b> deviennent réalité.</p></div>
+    <div id="m4" class="mot"><p>Osons, créons et avançons ensemble !</p></div>
+    <div id="fin"><p id="f1">Roger FLOCAN</p><p id="f2">DIGITAL MÉDIATION</p><p id="f3">https://digitalmediation.fr</p></div>
+    <div id="rideau"></div><div id="nuit"></div>
+  </div>
+  <audio id="son" src="assets/audio/voeux.wav" data-start="0" data-duration="50" data-track-index="1" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const r = alea(2027), tl = gsap.timeline({ paused: true }), $ = (q) => document.querySelector(q);
+const va = (q, o, t) => tl.to(q, { immediateRender: false, ...o }, t);
+/** Balancement régulier de t à fin. */
+const flotte = (q, y, d, t, fin) => tl.fromTo(q, { y: 0 }, { y, duration: d, repeat: Math.max(0, Math.floor((fin - t) / d) - 1), yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
+const cycle = (q, l, images, pas, t, fin) => { const e = []; for (let i = 0; t + i * pas < fin; i++) e.push([t + i * pas, images[i % images.length]]); pose(tl, q, l, e); };
+// Passage d'un lieu à l'autre : un rideau de nuit au bord en escalier.
+const bord = (x0, s) => Array.from({ length: 21 }, (_, i) => { const y = Math.ceil(i / 2) * 27, x = x0 + s * (Math.floor(i / 2) % 2 ? 0 : 24) ; return `${x}px ${y}px`; });
+$("#rideau").style.clipPath = `polygon(${bord(30, -1).join(",")},${bord(730, 1).reverse().join(",")})`;
+tl.set("#rideau", { x: 500 }, 0);
+const passage = (t, de, vers) => { tl.fromTo("#rideau", { x: 500 }, { x: -140, duration: 0.45, ease: "power2.in", immediateRender: false }, t - 0.45); tl.set(de, { opacity: 0 }, t).set(vers, { opacity: 1 }, t); tl.to("#rideau", { x: -780, duration: 0.45, ease: "power2.out" }, t + 0.05); };
+tl.fromTo("#nuit", { opacity: 1 }, { opacity: 0, duration: 0.8 }, 0);
+
+// 1. Les sept fragments reviennent et réveillent l'horloge.
+tl.set("#horloge", { opacity: 0 }, 0); tl.set("#an26", { opacity: 0.45 }, 0); tl.set("#an27", { y: 24 }, 0);
+const DEPART = [[-200, 60], [-220, -40], [-150, -150], [0, -170], [170, -150], [240, -40], [220, 60]];
+PLACES.forEach(([x, y], i) => {
+  const cx = 155 + x, cy = 41 + y, t = 0.9 + i * 0.55, [dx, dy] = DEPART[i];
+  const h = document.createElement("div"); h.className = "halo"; h.style.cssText = `left:${cx - 22}px;top:${cy - 22}px;width:44px;height:44px`; $("#frag").appendChild(h);
+  const f = new Image(); f.src = `assets/fragment-${i + 1}.png`; f.className = "g"; f.style.cssText = `left:${cx - 10}px;top:${cy - 10}px`; $("#frag").appendChild(f);
+  tl.fromTo(f, { x: dx, scale: 1.6 }, { x: 0, scale: 1.25, duration: 0.9, ease: "power2.out" }, t).fromTo(f, { y: dy }, { y: 0, duration: 0.9, ease: "power1.inOut" }, t);
+  tl.fromTo(h, { opacity: 0 }, { opacity: 0.8, duration: 0.3 }, t + 0.85); gerbe(tl, $("#ec1"), cx, cy, t + 0.88, 9, r);
+  va("#horloge", { opacity: (i + 1) / 7, duration: 0.35 }, t + 0.88);
+});
+va("#an26", { opacity: 1, duration: 0.5 }, 5.1);
+// 2. Trois, deux, un.
+va("#an26", { opacity: 0, duration: 0.2 }, 6.15);
+["#c3", "#c2", "#c1"].forEach((c, i) => { const t = 6.4 + i * 1.2; tl.set(c, { opacity: 0 }, 0); tl.fromTo(c, { opacity: 0, scale: 2 }, { opacity: 1, scale: 1.2, duration: 0.3, ease: "power3.out", immediateRender: false }, t); va(c, { opacity: 0, duration: 0.2 }, t + 0.95); });
+// 3. 2026 bascule vers 2027, comme un compteur.
+va("#an26", { opacity: 1, duration: 0.2 }, 10); va("#an26", { y: -24, duration: 0.8, ease: "power2.inOut" }, 10.6); va("#an27", { y: 0, duration: 0.8, ease: "back.out(1.4)" }, 10.65);
+gerbe(tl, $("#ec1"), 240, 129, 11.4, 44, r);
+// 4. Le portail s'ouvre, la caméra avance dans la lumière.
+tl.fromTo("#porte", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.9, duration: 2.4, ease: "power1.out" }, 11.4).fromTo("#aura", { opacity: 0 }, { opacity: 0.75, duration: 2 }, 11.4);
+tl.fromTo("#cam", { scale: 1 }, { scale: 1.7, duration: 3.6, ease: "power2.in" }, 11.4);
+tl.fromTo("#or", { opacity: 0 }, { opacity: 1, duration: 1.5, ease: "power1.in" }, 13.4); tl.set("#porte2027", { opacity: 0 }, 15).set("#place", { opacity: 1 }, 15); va("#or", { opacity: 0, duration: 1.1, ease: "power1.out" }, 15);
+flotte("#tic1", -6, 0.6, 0, 15); flotte("#luma1", -8, 0.75, 0, 15);
+pose(tl, "#tic1", 26, [[0, 0], [11.4, 1]]); pose(tl, "#luma1", 35, [[0, 0], [11.4, 1]]); pose(tl, "#piko1", 48, [[0, 10], [11.6, 8]]); cycle("#piko1", 48, [8, 9], 0.2, 11.8, 13); pose(tl, "#piko1", 48, [[13, 10]]);
+va("#piko1", { y: -16, duration: 0.3, repeat: 3, yoyo: true, ease: "power2.out" }, 11.6);
+
+// 5 et 6. La célébration.
+const fete = (t, fin, confettis) => {
+  cycle("#piko2", 48, [8, 9], 0.2, t, fin); pose(tl, "#tic2", 26, [[t, 1]]); pose(tl, "#luma2", 35, [[t, 1]]);
+  flotte("#piko2", -18, 0.3, t, fin); flotte("#tic2", -9, 0.5, t, fin); flotte("#luma2", -12, 0.6, t, fin);
+  document.querySelectorAll(".danse").forEach((e, i) => flotte(e, -7, 0.25 + (i % 3) * 0.03, t + i * 0.05, fin));
+  for (let i = 0; i < confettis; i++) { const e = grain($("#confettis"), r() * 480, -8 - r() * 30, r() > 0.5 ? 3 : 2, COULEURS[i % 5]); tl.fromTo(e, { y: 0, x: 0, rotation: 0 }, { y: 320, x: -30 + r() * 60, rotation: 360, duration: 2.6 + r() * 1.4, ease: "none" }, t + r() * (fin - t - 2)); }
+};
+fete(15, 21.4, 130); fete(42.2, 50, 170);
+[[70, 70, 15.5, 0], [410, 60, 16.4, 2], [240, 40, 17.3, 1], [120, 110, 18.4, 3], [370, 105, 19.5, 0], [60, 60, 20.4, 2], [70, 90, 42.8, 1], [420, 80, 43.9, 2], [40, 60, 45, 0], [440, 60, 46, 3], [90, 40, 47.1, 1], [390, 44, 47.3, 0], [240, 36, 48, 2]].forEach(([x, y, t, c]) => grandFeu(tl, $("#feux"), x, y, t, COULEURS[c], COULEURS[(c + 1) % 5], r));
+va("#milieu6", { x: -16, duration: 6.4, ease: "none" }, 15); va("#loin6", { x: -8, duration: 6.4, ease: "none" }, 15);
+tl.fromTo("#t1", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.8, ease: "bounce.out" }, 16.2).fromTo("#t2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(2)" }, 17);
+tl.set("#t1,#t2", { opacity: 0 }, 21.4);
+
+// 7. Le message, paragraphe par paragraphe.
+const dire = (m, t, fin, pas) => { tl.fromTo(m, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, t); tl.fromTo(`${m} p`, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.5, stagger: pas, ease: "power1.out" }, t + 0.25); if (fin) tl.set(m, { opacity: 0 }, fin); };
+// Le village : Piko avance malgré le vent et les pics.
+passage(21.4, "#place", "#village"); dire("#m1", 21.9, 29.4, 1.2);
+va("#avant1", { x: -620, duration: 8, ease: "none" }, 21.4); va("#milieu1", { x: -210, duration: 8, ease: "none" }, 21.4); va("#loin1", { x: -70, duration: 8, ease: "none" }, 21.4);
+cycle("#piko3", 48, [2, 3, 4, 3], 0.1, 21.4, 24.45); cycle("#piko3", 48, [2, 3, 4, 3], 0.1, 25.3, 28.5); pose(tl, "#piko3", 48, [[24.5, 6], [28.55, 6]]);
+for (const t of [24.5, 28.55]) { va("#piko3", { y: -52, duration: 0.38, ease: "power2.out" }, t); va("#piko3", { y: 0, duration: 0.38, ease: "power2.in" }, t + 0.38); }
+flotte("#tic3", -7, 0.5, 21.4, 29.4);
+for (let i = 0; i < 90; i++) { const e = grain($("#neige3"), r() * 760, r() * 270 - 40, r() > 0.6 ? 2 : 1, "#eaf6ff"); tl.fromTo(e, { x: 0, y: 0 }, { x: -420 - r() * 160, y: 70 + r() * 60, duration: 8.4, ease: "none" }, 21.2); }
+// L'atelier : une étincelle naît et se partage.
+passage(29.4, "#village", "#atelier"); dire("#m2", 29.9, 35.8, 1);
+document.querySelectorAll(".roue").forEach((e, i) => tl.fromTo(e, { rotation: 0 }, { rotation: i === 1 ? -270 : 270, duration: 6.4, ease: "none" }, 29.4));
+va("#loin4", { x: -14, duration: 6.4, ease: "none" }, 29.4); va("#milieu4", { x: -34, duration: 6.4, ease: "none" }, 29.4);
+tl.fromTo("#et1", { scale: 0, rotation: 0 }, { scale: 1.6, rotation: 360, duration: 1, ease: "back.out(2)" }, 30.8).fromTo("#halo4", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.3, duration: 1 }, 30.8);
+[31.2, 32.4, 33.6, 34.6].forEach((t) => gerbe(tl, $("#ec4"), 246, 176, t, 16, r));
+flotte("#et1", -6, 0.5, 31.9, 35.8); flotte("#tic4", -7, 0.5, 29.4, 35.8); pose(tl, "#tic4", 26, [[0, 0], [31.2, 1]]); pose(tl, "#piko4", 48, [[0, 0], [30.4, 11], [31.2, 8]]); cycle("#piko4", 48, [8, 9], 0.3, 31.4, 35.8); flotte("#ami4", -6, 0.3, 31.4, 35.8);
+// Le ciel : Luma ouvre la route sur un nuage.
+passage(35.8, "#atelier", "#ciel"); dire("#m3", 36.3, 42.2, 1);
+va("#loin5", { x: -50, duration: 6.4, ease: "none" }, 35.8); va("#milieu5", { x: -120, duration: 6.4, ease: "none" }, 35.8); va("#ciel5", { x: -14, duration: 6.4, ease: "none" }, 35.8);
+flotte("#nuage5", -10, 1.05, 35.8, 42.2); flotte("#tic5", -8, 0.6, 35.8, 42.2); flotte("#luma5", -14, 0.8, 35.8, 42.2); flotte("#hl5", -14, 0.8, 35.8, 42.2); pose(tl, "#luma5", 35, [[0, 0], [38.4, 1]]); pose(tl, "#piko5", 48, [[0, 0], [38.4, 8]]); pose(tl, "#tic5", 26, [[0, 0], [38.4, 1]]); cycle("#piko5", 48, [8, 9], 0.35, 38.6, 42.2);
+for (let i = 0; i < 9; i++) { const t = 36.2 + i * 0.62, x = 120 + r() * 380, y = 100 + r() * 60; for (let k = 0; k < 7; k++) { const e = grain($("#filantes"), x + k * 5, y - k * 2, k ? 1 + (k < 3) : 3, k < 2 ? "#fff7dd" : "#ffd166"); tl.set(e, { opacity: 0 }, 0); tl.fromTo(e, { x: 0, y: 0, opacity: 1 - k * 0.12 }, { x: -170, y: 68, opacity: 0, duration: 1.1, ease: "power1.in", immediateRender: false }, t); } }
+for (let i = 0; i < 40; i++) { const e = grain($("#ec5"), 330, 184, 2, i % 2 ? "#ffd166" : "#fff7dd"); const t = 36 + i * 0.15; tl.set(e, { opacity: 0 }, 0); tl.fromTo(e, { x: 0, y: 0, opacity: 1 }, { x: -40 - r() * 50, y: -14 + r() * 40, opacity: 0, duration: 1.1, immediateRender: false }, t); }
+// Tous ensemble, puis la signature.
+passage(42.2, "#ciel", "#place"); dire("#m4", 42.7, 0, 0);
+tl.fromTo("#fin", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 45); tl.fromTo("#fin p", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.55, ease: "power1.out" }, 45.2);
+window.__timelines["voeux"] = tl;
+</script>
+</body>
+</html>
