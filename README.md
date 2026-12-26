@@ -23,7 +23,7 @@ Trois étincelles par niveau ouvrent la sortie et donnent un fragment. Il n'y a 
 Bouton « Repartir de zéro » sur l'accueil, ou `localStorage.removeItem('happy-jump-2027')` dans la console du navigateur.
 
 ## Publier
-Le fichier `.github/workflows/deploy.yml` teste, construit et publie `dist/` à chaque envoi sur `main`. À régler une fois dans GitHub : Settings, Pages, Source, « GitHub Actions ». Tant que le dépôt est privé, le fichier teste et construit seulement, sans rien publier.
+Le site est hébergé par Netlify. `netlify.toml` lui dit de tester, de construire et de publier `dist/` à chaque envoi sur `main`. À faire une fois dans Netlify : importer ce dépôt, sans changer les réglages proposés. `.github/workflows/tests.yml` teste et construit aussi le jeu sur GitHub, sans rien publier.
 
 ## Organisation
 `src/levels` niveaux, `src/game` moteur de jeu, `src/core` règles, `src/ui` et `src/style.css` interface, `src/audio` musique et sons, `src/assets` images, `motion` sources des deux vidéos, `tools/art` scripts qui fabriquent les images, `docs` décisions, tests et licences.
