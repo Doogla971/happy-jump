@@ -23,7 +23,7 @@ Trois étincelles par niveau ouvrent la sortie et donnent un fragment. Il n'y a 
 Bouton « Repartir de zéro » sur l'accueil, ou `localStorage.removeItem('happy-jump-2027')` dans la console du navigateur.
 
 ## Publier
-Le site est hébergé par Netlify : https://happy-jump-2027.netlify.app. `netlify.toml` lui dit de tester, de construire et de publier `dist/`. Le site n'est pas encore relié à ce dépôt : un envoi sur `main` lance les tests sur GitHub (`.github/workflows/tests.yml`), sans mettre le site à jour. Pour l'automatiser, relier le dépôt dans les réglages du projet Netlify. Garder le badge « Powered by Netlify » désactivé : il couvre les boutons du bas.
+Le site est hébergé par Netlify : https://happy2027.digitalmediation.fr (projet happy-jump-2027, DNS chez OVH). `netlify.toml` lui dit de tester, de construire et de publier `dist/`. Le site n'est pas encore relié à ce dépôt : un envoi sur `main` lance les tests sur GitHub (`.github/workflows/tests.yml`), sans mettre le site à jour. Pour l'automatiser, relier le dépôt dans les réglages du projet Netlify. Garder le badge « Powered by Netlify » désactivé : il couvre les boutons du bas.
 
 ## Organisation
 `src/levels` niveaux, `src/game` moteur de jeu, `src/core` règles, `src/ui` et `src/style.css` interface, `src/audio` musique et sons, `src/assets` images, `motion` sources des deux vidéos, `tools/art` scripts qui fabriquent les images, `docs` décisions, tests et licences.
