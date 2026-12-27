@@ -29,5 +29,6 @@ describe('compteur', () => {
     const non = await compteur(demande('mauvais')); expect(non.status).toBe(401); expect(await non.text()).not.toContain('parties</p>');
     const oui = await compteur(demande('code-de-test')); expect(oui.status).toBe(200); expect(await oui.text()).toContain('<b>1</b>joueurs');
     expect(oui.headers.get('set-cookie')).toBeNull();
+    vi.stubEnv('COMPTEUR_CODE', ' "code-de-test"\n'); expect((await compteur(demande('code-de-test '))).status).toBe(200); expect((await compteur(demande('Code-de-test'))).status).toBe(401);
   });
 });
