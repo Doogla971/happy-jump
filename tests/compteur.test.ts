@@ -23,7 +23,7 @@ describe('compteur', () => {
     expect(await lireTotal(reserve)).toMatchObject({ joueurs: 1, parties: 1 });
   });
   it('ne montre le total qu\'avec le bon code', async () => {
-    await ajouterPartie(reserve, true);
+    await ajouterPartie(reserve, true); vi.stubEnv('COMPTEUR_CODE', '');
     expect((await compteur(demande(''))).status).toBe(503);
     vi.stubEnv('COMPTEUR_CODE', 'code-de-test');
     const non = await compteur(demande('mauvais')); expect(non.status).toBe(401); expect(await non.text()).not.toContain('parties</p>');
