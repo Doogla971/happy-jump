@@ -1,6 +1,6 @@
 # HAPPY JUMP, édition Nouvel An 2027
 
-Petit jeu de plateforme rétro en français, par Doogla (Digital Médiation). Piko et son robot Tic traversent sept univers, réunissent sept fragments et ouvrent la porte de 2027. Le jeu fonctionne dans le navigateur, sur ordinateur, tablette et téléphone, sans compte, sans publicité et sans collecte de données.
+Petit jeu de plateforme rétro en français, par Doogla (Digital Médiation). Piko et son robot Tic traversent sept univers, réunissent sept fragments et ouvrent la porte de 2027. Le jeu fonctionne dans le navigateur, sur ordinateur, tablette et téléphone, sans compte, sans publicité et sans cookie. Le site en ligne compte les parties de façon anonyme.
 
 Phaser 4, TypeScript et Vite.
 
@@ -24,6 +24,9 @@ Bouton « Repartir de zéro » sur l'accueil, ou `localStorage.removeItem('happy
 
 ## Publier
 Le site est hébergé par Netlify : https://happy2027.digitalmediation.fr (projet happy-jump-2027, DNS chez OVH). `netlify.toml` lui dit de tester, de construire et de publier `dist/`. Le site n'est pas encore relié à ce dépôt : un envoi sur `main` lance les tests sur GitHub (`.github/workflows/tests.yml`), sans mettre le site à jour. Pour l'automatiser, relier le dépôt dans les réglages du projet Netlify. Garder le badge « Powered by Netlify » désactivé : il couvre les boutons du bas.
+
+## Compteur
+`netlify/functions/partie.mts` ajoute une partie, `netlify/functions/compteur.mts` affiche le total à l'adresse `/compteur`, protégée par la variable Netlify `COMPTEUR_CODE`. Seuls des nombres par jour sont enregistrés (Netlify Blobs). « Joueurs » compte les appareils qui commencent sans partie enregistrée. Une version construite ailleurs que sur Netlify ne compte rien.
 
 ## Organisation
 `src/levels` niveaux, `src/game` moteur de jeu, `src/core` règles, `src/ui` et `src/style.css` interface, `src/audio` musique et sons, `src/assets` images, `motion` sources des deux vidéos, `tools/art` scripts qui fabriquent les images, `docs` décisions, tests et licences.

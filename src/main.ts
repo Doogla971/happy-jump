@@ -95,8 +95,15 @@ function toutFermer(): void { ouverts().forEach((e) => fermer(e.id)); (document.
 function suspendre(): void { etat('pause'); jeu?.scene.pause('niveau'); }
 function reprendre(): void { toutFermer(); etat('jeu'); jeu?.scene.resume('niveau'); dimensionner(); }
 let carton = 0;
+// ---- Compteur anonyme, actif sur le site en ligne seulement : une partie par visite, et une de plus après chaque fin de jeu. Aucun cookie.
+declare const __COMPTER__: boolean;
+let aCompter = true, premiere = false;
+function compter(): void {
+  if (!aCompter) return; const p = premiere ? 1 : 0; aCompter = false; premiere = false;
+  if (__COMPTER__) void fetch(`/api/partie?premiere=${p}`, { method: 'POST', keepalive: true, credentials: 'omit' }).catch(() => undefined);
+}
 function jouer(n: number, reprise = false): void {
-  toutFermer(); if (!reprise) { sauvegarde.cours = null; garder(); }
+  compter(); toutFermer(); if (!reprise) { sauvegarde.cours = null; garder(); }
   etat('jeu'); dimensionner(); lancer(n, false, reprise);
   const t = $('#titre-niveau'); t.querySelector('b')!.textContent = `Niveau ${n}`; t.querySelector('span')!.textContent = NIVEAUX[n - 1].nom;
   clearTimeout(carton); t.classList.add('visible'); carton = window.setTimeout(() => t.classList.remove('visible'), 1700);
@@ -138,6 +145,7 @@ async function finale(): Promise<void> {
   reprendre(); scene.ouvrirPorte(() => window.setTimeout(victoire)); // hors du calcul de l'image en cours
 }
 function victoire(): void {
+  aCompter = true;
   toutFermer(); etat('fete'); $('#partage').textContent = ''; dimensionner(); jeu?.scene.stop('niveau'); ouvrir('victoire');
   // Les danseurs restent toujours au-dessus des boutons.
   const boutons = $('#victoire .rangee').getBoundingClientRect(), vue = $('#jeu canvas').getBoundingClientRect(), taille = jeu?.scale.height ?? 272;
@@ -151,7 +159,7 @@ async function partager(): Promise<void> {
 }
 
 const actions: Record<string, () => void> = {
-  jouer: () => void introduction(), commencer: () => jouer(1), passer: () => finFilm?.(true),
+  jouer: () => { premiere = true; void introduction(); }, commencer: () => jouer(1), passer: () => finFilm?.(true),
   continuer: () => { if (sauvegarde.cours) jouer(sauvegarde.cours.niveau, true); else if (sauvegarde.fragments.length < NB_NIVEAUX) jouer(prochain()); else carte(); },
   pause, reprendre, recommencer: () => jouer(courant), suivant: () => jouer(Math.min(NB_NIVEAUX, courant + 1)), accueil, carte, finale: () => { void projeter('finale').then(victoire); },
   rejouer: () => jouer(1), partager: () => void partager(),

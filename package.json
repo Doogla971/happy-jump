@@ -4,7 +4,7 @@
   "description": "HAPPY JUMP, édition Nouvel An 2027. Un jeu de Doogla, Digital Médiation.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && tsc -p tsconfig.serveur.json && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:jeu": "node tests/parcours.mjs && node tests/sequences.mjs && node tests/niveaux.mjs"
@@ -12,9 +12,11 @@
   "dependencies": {
     "@fontsource/jersey-15": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
+    "@netlify/blobs": "^11.1.15",
     "phaser": "^4.3.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "gsap": "^3.15.0",
     "playwright": "^1.66.1",
     "typescript": "^7.1.2",
